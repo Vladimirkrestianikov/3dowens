@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3dOwens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">3dOwens</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="projects.html">Projects</a>
+      <a href="upload.html">Upload</a>
+      <a href="about.html">About us</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Готовые 3D-модели</h1>
+    <div id="projects-grid" class="projects-grid"></div>
+  </main>
+
+  <div id="model-viewer" class="model-viewer hidden">
+    <div class="viewer-content">
+      <div class="viewer-header">
+        <h2 id="viewer-title">3D Model Viewer</h2>
+        <div class="viewer-controls">
+          <button id="download-model" class="btn btn-download">Скачать OBJ</button>
+          <button id="close-viewer">×</button>
+        </div>
+      </div>
+      <canvas id="viewer-canvas"></canvas>
+    </div>
+  </div>
+
+  <footer class="site-footer">© 2025 3D Hub</footer>
+
+  <script src="js/three.module.js"></script>
+  <script src="js/GLTFLoader.js"></script>
+  <script src="js/OrbitControls.js"></script>
+  <script src="js/OBJExporter.js"></script>
+  <script type="module" src="js/projects.js"></script>
+</body>
+</html>

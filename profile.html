@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3dOwens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0f;
+      color: white;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(20, 20, 30, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #c850ff;
+    }
+
+    .navbar nav a {
+      color: #fff;
+      margin-left: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .navbar nav a:hover {
+      color: #c850ff;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .projects-grid {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .project-card {
+      background: rgba(20, 20, 25, 0.85);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(200, 50, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .project-card canvas {
+      width: 100%;
+      height: 250px;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, #111, #050509);
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      color: #fff;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .site-footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 20px;
+      background: rgba(20, 20, 25, 0.9);
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <h1 class="logo">3dOwens</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="projects.html">Projects</a>
+      <a href="upload.html">Upload</a>
+      <a href="about.html">About us</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Готовые 3D-модели</h1>
+    <div id="projects-grid" class="projects-grid"></div>
+  </main>
+
+  <footer class="site-footer">© 2025 3D Hub</footer>
+
+  <!-- Подключаем модульный JavaScript -->
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.162.1/build/three.module.js';
+    import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.162.1/examples/jsm/loaders/GLTFLoader.js';
+    import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.162.1/examples/jsm/controls/OrbitControls.js';
+
+    const models = [
+      { name: "Car", url: "models/Car.glb" },
+      { name: "Apple", url: "models/Apple.glb" },
+      { name: "VR Glasses", url: "models/VRGlasses.glb" }
+    ];
+
+    const grid = document.getElementById("projects-grid");
+
+    models.forEach(model => {
+      const card = document.createElement("div");
+      card.classList.add("project-card");
+
+      const canvas = document.createElement("canvas");
+      const title = document.createElement("h3");
+      title.textContent = model.name;
+
+      card.appendChild(canvas);
+      card.appendChild(title);
+      grid.appendChild(card);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+      camera.position.set(0, 1, 4);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(card.clientWidth, 250);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+
+      // Освещение
+      scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+      const light = new THREE.DirectionalLight(0xffffff, 1);
+      light.position.set(5, 10, 7.5);
+      scene.add(light);
+
+      // Загрузка модели
+      const loader = new GLTFLoader();
+      loader.load(model.url, gltf => {
+        const obj = gltf.scene;
+        obj.scale.set(1.5, 1.5, 1.5);
+        obj.rotation.y = Math.PI / 4;
+        scene.add(obj);
+
+        // Плавное вращение модели
+        function animate() {
+          requestAnimationFrame(animate);
+          obj.rotation.y += 0.005;
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        animate();
+      }, undefined, error => {
+        console.error('Ошибка загрузки модели:', error);
+        const errMsg = document.createElement('p');
+        errMsg.textContent = "Ошибка при загрузке модели.";
+        errMsg.style.color = "#f55";
+        card.appendChild(errMsg);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+.projects-grid {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.project-card {
+  background: rgba(20, 20, 25, 0.85);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(200, 50, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(200, 50, 255, 0.3);
+}
+
+.project-card canvas {
+  width: 100%;
+  height: 250px;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, #111, #050509);
+  margin-bottom: 12px;
+}
+
+.project-card h3 {
+  color: #fff;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+
+/* ===== Полноэкранный просмотр ===== */
+.model-viewer {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 10, 20, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.hidden {
+  display: none;
+}
+
+.viewer-content {
+  position: relative;
+  width: 90%;
+  height: 90%;
+}
+
+#viewer-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: #000;
+}
+
+#close-viewer {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+#close-viewer:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+

@@ -1,0 +1,29 @@
+.profile-card {
+  margin-top: 80px;
+  background: rgba(25, 25, 30, 0.85);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(200, 50, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 2px solid #c93eff;
+  box-shadow: 0 0 20px rgba(200, 50, 255, 0.3);
+}
+
+.profile-card h2 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.profile-card p {
+  color: #aaa;
+  margin-bottom: 20px;
+}

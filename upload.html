@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3dOwens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">3dOwens</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="projects.html">Projects</a>
+      <a href="upload.html">Upload</a>
+      <a href="about.html">About us</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+  <main class="upload-layout">
+ 
+    <section class="upload-form">
+      <h2>Добавить 3D модель</h2>
+
+      <div class="input-group">
+        <label for="file-input" class="file-btn">Выбрать файл GLB</label>
+        <input type="file" id="file-input" accept=".glb,.gltf" />
+        <div class="file-info">
+          <div class="file-name"></div>
+        
+          </div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="modelName">Название модели</label>
+        <input type="text" id="modelName" placeholder="Введите название..." />
+      </div>
+      <div class="input-group">
+        <label for="modelDesc">Описание модели</label>
+        <textarea id="modelDesc" placeholder="Введите описание..."></textarea>
+      </div>
+
+      <button id="upload-btn" class="neon-btn">Добавить модель</button>
+    </section>
+
+   
+    <section class="viewer-area">
+      <div id="viewer-root"></div>
+      <div class="controls">
+        <button id="btn-wireframe" class="ctrl-btn">Полигоны</button>
+        <button id="btn-bg" class="ctrl-btn">Фон</button>
+        <button id="btn-reset" class="ctrl-btn">Сброс
+        </button>
+      </div>
+    </section>
+
+   
+    <aside class="models-gallery">
+      <h3>Мои модели</h3>
+      <div id="models-list" class="models-list">
+        <p class="placeholder">Пока ничего нет...</p>
+      </div>
+    </aside>
+  </main>
+
+
+  <script src="js/three.module.js"></script>
+  <script src="js/GLTFLoader.js"></script>
+  <script src="js/OrbitControls.js"></script>
+  
+
+  <script type="module" src="js/viewer.js"></script>
+  <script type="module" src="js/upload.js"></script>
+</body>
+</html>
